@@ -2,7 +2,6 @@ Feature: Get free trial for clinic software
 
 Background:
   Given load the browser
-  And load the url "https://www.practo.com/"
   When home page is loaded
   And navigate to providers and practo prime
   When practo prime page is loaded
@@ -21,4 +20,6 @@ Scenario Outline: Submit free trial basic details
 Examples:
   | name   | number    |
   | abc123 | 6578      |
-  | 123abc | 67578064  |
+  | 123abc | 67578064  |	
+
+  
