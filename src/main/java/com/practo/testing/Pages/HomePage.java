@@ -6,8 +6,8 @@ import org.openqa.selenium.support.FindBy;
 public class HomePage {
 	
 			
-	@FindBy(className="nav-login-mobile btn-border nav-interact")
-	private WebElement LoginBtn;
+	@FindBy(xpath="//a[@name='Practo login']")
+	WebElement LoginBtn;
 	
 	@FindBy(xpath="//div[text()='Find Doctors' and @class='product-tab__title']")
 	private WebElement FindDoctor;
@@ -21,7 +21,7 @@ public class HomePage {
 	@FindBy(xpath="//div[.='Surgeries']")
 	private WebElement Surgeries;
 	
-	@FindBy(css="[class='providers-marketing nav-items nav-items--additional-link hover-dark u-d-trigger dropdown-toggle']")
+	@FindBy(xpath="//span[.='For Providers']")
 	private WebElement providers;
 	
 	@FindBy(xpath="//a[.='Practo Prime']")
@@ -57,7 +57,8 @@ public class HomePage {
 		return practo_Prime;
 	}
 	
-	public void locatePrime() {
+	public void locatePrime() throws InterruptedException {
+		Thread.sleep(3000);
 		getProviders().click();
 		getPracto_Prime().click();
 	}
