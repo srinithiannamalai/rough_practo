@@ -11,7 +11,6 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.testng.Assert;
 
 import io.cucumber.java.en.*;
-// sample comment
 public class SecurityAndHelp {
 
     WebDriver driver;
