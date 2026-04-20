@@ -1,23 +1,30 @@
 package com.practo.testing.TestRunner;
 
+import org.testng.annotations.DataProvider;
 import io.cucumber.testng.AbstractTestNGCucumberTests;
 import io.cucumber.testng.CucumberOptions;
-<<<<<<< HEAD
-=======
 
-@CucumberOptions(features= {"./src/test/java/com/practo/testing/FeatureFile/SearchDoctorSteps.feature"},
-glue="com.practo.testing.StepDefinition",
-//dryRun=true
-dryRun=false
+@CucumberOptions(
+    features = {"./src/test/java/com/practo/testing/FeatureFile/SearchDoctorSteps.feature"},
+    glue = "com.practo.testing.StepDefinition",
+    
+    plugin = {
+        "pretty",
+        "html:target/cucumber-report.html",
+        "json:target/cucumber.json",
+        "junit:target/cucumber.xml"
+    },
+    
+    monochrome = true,
+    dryRun = false
 )
+
 public class RunnerIO extends AbstractTestNGCucumberTests {
-	
-	
->>>>>>> 10c7850baa2dfc20918278cd84c0d23db6d7e318
 
-@CucumberOptions(features= {"./src/test/java/com/practo/testing/FeatureFile/FeatureFile.feature"},glue="com.practo.testing.StepDefinition",dryRun=false)
-public class RunnerIO extends AbstractTestNGCucumberTests{
-
-	
+    //Enables parallel execution
+    @Override
+    @DataProvider(parallel = true)
+    public Object[][] scenarios() {
+        return super.scenarios();
+    }
 }
-
